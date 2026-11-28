@@ -1,23 +1,73 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Glu Menu</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#864F2A">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Glu Menu">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="Glu-icon.png">
-  <link rel="icon" type="image/png" href="Glu-icon.png">
+  <meta name="theme-color" content="#864F2A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Glu Menu" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="Glu-icon.png" />
+  <link rel="icon" type="image/png" href="Glu-icon.png" />
   <style>
-    html, body { margin: 0; height: 100%; background: #F3F5DC; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #F3F5DC;
+      color: #2E190B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    #igFallback {
+      display: none;
+      min-height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .btn-open {
+      margin-top: 14px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #2E190B;
+      color: #F3F5DC;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz2SOtQtPXYJ15McWdp6F5AMwKdA/exec?page=menu"></iframe>
+  <div id="igFallback">
+    <p style="font-weight:700;font-size:15px;margin:0;">Membuka Katalog dessert by glu...</p>
+    <p style="font-size:12.5px;opacity:0.7;margin:6px 0 0;">Jika belum terbuka otomatis, ketuk tombol di bawah:</p>
+    <a id="directLink" class="btn-open" href="https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz25OtQtPXYJ15McWdp6F5AMwKdA/exec?page=menu">Buka Katalog Menu</a>
+  </div>
+
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz25OtQtPXYJ15McWdp6F5AMwKdA/exec?page=menu"></iframe>
+
+  <script>
+    (function () {
+      var targetUrl = "https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz25OtQtPXYJ15McWdp6F5AMwKdA/exec?page=menu";
+      var isInApp = /Instagram|FBAN|FBAV/i.test(navigator.userAgent || "");
+      if (isInApp) {
+        document.getElementById("appFrame").remove();
+        document.getElementById("igFallback").style.display = "flex";
+        window.location.replace(targetUrl);
+      }
+    })();
+  </script>
 </body>
 </html>
