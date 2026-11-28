@@ -7,6 +7,6 @@
   "background_color": "#F3F5DC",
   "theme_color": "#864F2A",
   "icons": [
-    { "src": "glu-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "Glu-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
