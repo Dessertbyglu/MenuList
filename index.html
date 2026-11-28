@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Menu — dessert by glu</title>
+  <meta name="theme-color" content="#864F2A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Glu Menu" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="Glu-icon.png" />
+  <link rel="icon" type="image/png" href="Glu-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -287,7 +295,8 @@
   </div>
 
   <script>
-    var CACHE_KEY = 'GLU_MENU_CATALOG_V2';
+    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz2S0tQtPXYJ15McWdp6F5AMwKdA/exec';
+    var CACHE_KEY = 'GLU_MENU_CATALOG_V3';
 
     var DEFAULT_LAYANAN = [
       {
@@ -747,14 +756,14 @@
     }
 
     function checkoutWhatsApp() {
-    var adminWa = String((STATE.config && STATE.config.WA_Admin_Glu) || '6287722883478').replace(/[^0-9]/g, '');
-    var waUrl = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(buildWaMessage());
-    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || '')) {
-    window.top.location.href = waUrl;
-  } else {
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  }
-}
+      var adminWa = String((STATE.config && STATE.config.WA_Admin_Glu) || '6287722883478').replace(/[^0-9]/g, '');
+      var waUrl = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(buildWaMessage());
+      if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || '')) {
+        window.location.href = waUrl;
+      } else {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
 
     function applyPortalPayload(res) {
       if (!res || !res.ok) return;
@@ -775,6 +784,26 @@
       } catch (e) {}
     }
 
+    function loadViaJsonp(onDone) {
+      var cbName = '__gluMenuCb_' + Date.now();
+      var script = document.createElement('script');
+      var finished = false;
+      window[cbName] = function (data) {
+        finished = true;
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        onDone(null, data);
+      };
+      script.onerror = function () {
+        if (finished) return;
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        onDone(new Error('JSONP failed'));
+      };
+      script.src = GAS_API_URL + '?action=menu_json&callback=' + cbName + '&_t=' + Date.now();
+      document.body.appendChild(script);
+    }
+
     function initMenuCatalog() {
       renderEcosystemSection();
 
@@ -791,29 +820,27 @@
       } catch (e) {}
 
       var ind = document.getElementById('syncIndicator');
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        if (hasCache) ind.textContent = 'Menyinkronkan...';
-        google.script.run
-          .withSuccessHandler(function (res) {
-            applyPortalPayload(res);
+      if (hasCache) ind.textContent = 'Menyinkronkan...';
+
+      fetch(GAS_API_URL + '?action=menu_json', { method: 'GET', cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (res) {
+          applyPortalPayload(res);
+          ind.textContent = '';
+        })
+        .catch(function () {
+          loadViaJsonp(function (err, res) {
             ind.textContent = '';
-          })
-          .withFailureHandler(function () {
-            ind.textContent = '';
-            if (!hasCache) renderMenuGrid();
-          })
-          .getMemberPortalData('');
-      } else if (!hasCache) {
-        applyPortalPayload({
-          ok: true,
-          config: STATE.config,
-          menus: [
-            { nama: 'Fudgy OG (16oz)', harga: 28000, desk: 'Classic Belgian dark chocolate', foto: '', status: 'Aktif' },
-            { nama: 'Fudgy Lotus (16oz)', harga: 30000, desk: 'Caramelized Lotus spread & crumble', foto: '', status: 'Aktif' }
-          ],
-          layanan: DEFAULT_LAYANAN
+            if (!err && res) {
+              applyPortalPayload(res);
+            } else if (!hasCache) {
+              renderMenuGrid();
+            }
+          });
         });
-      }
     }
 
     window.addEventListener('DOMContentLoaded', initMenuCatalog);
