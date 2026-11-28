@@ -1,45 +1,954 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <title>Glu Menu</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#864F2A">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Glu Menu">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="Glu-icon.png">
-  <link rel="icon" type="image/png" href="Glu-icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Menu — dessert by glu</title>
+  <meta name="theme-color" content="#864F2A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Glu Menu" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="Glu-icon.png" />
+  <link rel="icon" type="image/png" href="Glu-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            cream: '#F3F5DC',
+            espresso: '#2E190B',
+            cocoa: '#864F2A',
+            cyan: '#38BCD0'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    html, body { margin: 0; height: 100%; background: #F3F5DC; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-    #igTip {
-      display: none;
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999;
-      background: #2E190B;
-      color: #F3F5DC;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(46,25,11,0.25);
-      white-space: nowrap;
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #E7E9CE;
+      color: #2E190B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
+    .app-shell {
+      background-color: #F3F5DC;
+      min-height: 100dvh;
+      box-shadow: 0 20px 60px rgba(46, 25, 11, 0.08);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
   </style>
 </head>
-<body>
-  <iframe src="https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz2SOtQtPXYJ15McWdp6F5AMwKdA/exec?page=menu"></iframe>
-  <div id="igTip">Buka lewat Safari/Browser (⋯ di pojok kanan atas) bila menu belum muncul</div>
+<body class="antialiased selection:bg-[#38BCD0]/20">
+  <div class="app-shell max-w-[440px] mx-auto relative flex flex-col justify-between pb-28">
+    <div>
+      <!-- Header Minimalis dengan Logo -->
+      <header class="sticky top-0 z-20 bg-[#F3F5DC]/90 backdrop-blur-md border-b border-[#2E190B]/[0.07] px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/d/1VJHdYRx4Oq0waxdD2M90_yednRJrtAwc"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://drive.google.com/thumbnail?id=1VJHdYRx4Oq0waxdD2M90_yednRJrtAwc&sz=w200';}"
+               alt="Logo dessert by glu"
+               class="w-9 h-9 rounded-xl object-cover bg-white/80 border border-[#2E190B]/[0.08] shrink-0" />
+          <div class="min-w-0">
+            <h1 class="text-[17px] font-extrabold tracking-tight text-[#2E190B] leading-none truncate">dessert by glu</h1>
+            <p class="text-[11px] text-[#2E190B]/60 font-medium mt-1 truncate">Katalog Menu &amp; Pemesanan</p>
+          </div>
+        </div>
+        <span id="syncIndicator" class="text-[10.5px] text-[#2E190B]/45 font-medium shrink-0"></span>
+      </header>
+
+      <!-- Banner Info -->
+      <section id="bannerWrap" class="hidden px-4 pt-3.5">
+        <button type="button" onclick="openBannerModal()"
+                class="w-full text-left rounded-2xl bg-[#2E190B]/[0.045] hover:bg-[#2E190B]/[0.07] border border-[#2E190B]/[0.08] px-3.5 py-2.5 flex items-start gap-2.5 transition">
+          <span class="mt-0.5 w-6 h-6 rounded-xl bg-[#38BCD0]/15 text-[#1B7F8E] flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p id="bannerTitle" class="text-[12px] font-bold text-[#2E190B] leading-snug"></p>
+            <p id="bannerText" class="text-[11.5px] text-[#2E190B]/70 leading-relaxed line-clamp-2 mt-0.5"></p>
+          </div>
+          <span id="bannerMoreTag" class="hidden text-[10.5px] font-bold text-[#864F2A] shrink-0 self-center">Detail</span>
+        </button>
+      </section>
+
+      <!-- Grid Katalog 2 Kolom -->
+      <main class="px-4 pt-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[12.5px] font-bold uppercase tracking-wider text-[#2E190B]/55">Pilihan Varian</h2>
+          <span class="text-[11px] text-[#2E190B]/45 font-medium">Ketuk menu untuk pesan</span>
+        </div>
+
+        <!-- Skeleton Loading -->
+        <div id="skeletonGrid" class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/55 border border-[#2E190B]/[0.06] p-2.5 animate-pulse">
+            <div class="aspect-square rounded-xl bg-[#2E190B]/[0.07] mb-2.5"></div>
+            <div class="h-3.5 bg-[#2E190B]/[0.08] rounded w-3/4 mb-1.5"></div>
+            <div class="h-3 bg-[#2E190B]/[0.05] rounded w-full mb-2.5"></div>
+            <div class="h-4 bg-[#2E190B]/[0.07] rounded w-1/2"></div>
+          </div>
+          <div class="rounded-2xl bg-white/55 border border-[#2E190B]/[0.06] p-2.5 animate-pulse">
+            <div class="aspect-square rounded-xl bg-[#2E190B]/[0.07] mb-2.5"></div>
+            <div class="h-3.5 bg-[#2E190B]/[0.08] rounded w-2/3 mb-1.5"></div>
+            <div class="h-3 bg-[#2E190B]/[0.05] rounded w-5/6 mb-2.5"></div>
+            <div class="h-4 bg-[#2E190B]/[0.07] rounded w-1/2"></div>
+          </div>
+        </div>
+
+        <div id="menuGrid" class="hidden grid grid-cols-2 gap-3"></div>
+
+        <!-- Section Layanan & Program -->
+        <section id="ecosystemSection" class="mt-7 pt-5 border-t border-[#2E190B]/[0.08]">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[12.5px] font-bold uppercase tracking-wider text-[#2E190B]/55">Jelajahi Glu</h2>
+            <span class="text-[11px] text-[#2E190B]/45 font-medium">Layanan &amp; Program</span>
+          </div>
+          <div id="ecosystemGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="px-4 pt-8 pb-4 text-center">
+      <p class="text-[11px] font-medium text-[#2E190B]/45">made by glu &bull; Always Make You Sweet!</p>
+    </footer>
+
+    <!-- Floating Cart Bar -->
+    <div id="cartBar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 p-3.5 bg-gradient-to-t from-[#F3F5DC] via-[#F3F5DC]/95 to-transparent">
+      <button type="button" onclick="openCartSheet()"
+              class="w-full rounded-2xl bg-[#2E190B] text-[#F3F5DC] px-4 py-3.5 shadow-xl shadow-[#2E190B]/20 flex items-center justify-between active:scale-[0.99] transition">
+        <div class="flex items-center gap-2.5">
+          <span id="cartCountBadge" class="px-2.5 py-1 rounded-xl bg-[#38BCD0] text-[#2E190B] text-[12px] font-extrabold">0 box</span>
+          <div class="text-left">
+            <p class="text-[12px] font-bold text-[#F3F5DC] leading-none">Lihat Keranjang</p>
+            <p id="cartStampNote" class="text-[11px] text-[#38BCD0] font-semibold mt-1">+0 stamp loyalty</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="cartTotalText" class="text-[14px] font-extrabold">Rp0</span>
+          <svg class="w-4 h-4 text-[#F3F5DC]/70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Detail Produk & Pemesanan -->
+  <div id="detailModal" class="hidden fixed inset-0 z-40 bg-[#2E190B]/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeDetailModal()">
+    <div class="w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl bg-[#F3F5DC] border border-[#2E190B]/10 p-5 shadow-2xl animate-fade-up">
+      <div class="w-10 h-1 rounded-full bg-[#2E190B]/15 mx-auto mb-4 sm:hidden"></div>
+      <div id="detailPhotoBox" class="hidden mb-4 rounded-2xl overflow-hidden bg-white border border-[#2E190B]/[0.07] aspect-[4/3]">
+        <img id="detailPhoto" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="detailStatusBadge" class="hidden inline-block text-[10.5px] font-bold px-2.5 py-0.5 rounded-full mb-1.5"></span>
+          <h3 id="detailName" class="text-[18px] font-extrabold text-[#2E190B] leading-snug"></h3>
+          <p id="detailPrice" class="text-[15px] font-bold text-[#864F2A] mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-[#2E190B]/[0.07] flex items-center justify-center text-[#2E190B]/70 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="detailDesc" class="text-[13px] text-[#2E190B]/75 leading-relaxed mt-3 whitespace-pre-line"></p>
+      <div id="detailActionArea" class="mt-5 pt-4 border-t border-[#2E190B]/[0.08]"></div>
+    </div>
+  </div>
+
+  <!-- Modal Banner Lengkap -->
+  <div id="bannerModal" class="hidden fixed inset-0 z-40 bg-[#2E190B]/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeBannerModal()">
+    <div class="w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl bg-[#F3F5DC] border border-[#2E190B]/10 p-5 shadow-2xl animate-fade-up">
+      <div class="w-10 h-1 rounded-full bg-[#2E190B]/15 mx-auto mb-4 sm:hidden"></div>
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-[#38BCD0]/20 text-[#1B7F8E] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+            </svg>
+          </span>
+          <h3 id="bannerModalTitle" class="text-[16px] font-extrabold text-[#2E190B]"></h3>
+        </div>
+        <button type="button" onclick="closeBannerModal()" class="w-8 h-8 rounded-full bg-[#2E190B]/[0.07] flex items-center justify-center text-[#2E190B]/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="bannerModalBody" class="text-[13.5px] text-[#2E190B]/80 leading-relaxed mt-3.5 whitespace-pre-line break-words"></p>
+      <button type="button" onclick="closeBannerModal()" class="mt-5 w-full py-3 rounded-2xl bg-[#2E190B] text-[#F3F5DC] text-[13px] font-bold">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Keranjang & Checkout WhatsApp -->
+  <div id="cartSheet" class="hidden fixed inset-0 z-40 bg-[#2E190B]/55 backdrop-blur-[2px] flex items-end justify-center" onclick="if(event.target===this)closeCartSheet()">
+    <div class="w-full max-w-[440px] max-h-[90dvh] overflow-y-auto no-scrollbar rounded-t-3xl bg-[#F3F5DC] border-t border-[#2E190B]/10 p-5 shadow-2xl animate-fade-up">
+      <div class="w-10 h-1 rounded-full bg-[#2E190B]/15 mx-auto mb-3.5"></div>
+      <div class="flex items-center justify-between pb-3 border-b border-[#2E190B]/[0.08]">
+        <div>
+          <h3 class="text-[16px] font-extrabold text-[#2E190B]">Keranjang Pesanan</h3>
+          <p class="text-[11.5px] text-[#2E190B]/60">Rincian akan dikirim ke WhatsApp Admin</p>
+        </div>
+        <button type="button" onclick="closeCartSheet()" class="w-8 h-8 rounded-full bg-[#2E190B]/[0.07] flex items-center justify-center text-[#2E190B]/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="divide-y divide-[#2E190B]/[0.07] my-2"></div>
+
+      <div class="space-y-3 pt-3 border-t border-[#2E190B]/[0.08]">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#2E190B]/70 mb-1">Nama Pemesan</label>
+            <input id="custName" type="text" placeholder="Nama kamu" oninput="refreshWaPreview()"
+                   class="w-full px-3 py-2.5 rounded-xl bg-white/80 border border-[#2E190B]/12 text-[12.5px] font-medium focus:outline-none focus:border-[#2E190B]" />
+          </div>
+          <div>
+            <label id="custWaLabel" class="block text-[11px] font-bold text-[#2E190B]/70 mb-1">No. WhatsApp (Member)</label>
+            <input id="custWa" type="tel" placeholder="0812xxxx" oninput="refreshWaPreview()"
+                   class="w-full px-3 py-2.5 rounded-xl bg-white/80 border border-[#2E190B]/12 text-[12.5px] font-medium focus:outline-none focus:border-[#2E190B]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#2E190B]/70 mb-1.5">Metode Pengiriman</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnDelivCod" onclick="setDelivery('COD')"
+                    class="py-2.5 px-3 rounded-xl border text-[12.5px] font-bold transition">
+              COD
+            </button>
+            <button type="button" id="btnDelivInstant" onclick="setDelivery('Kurir Instant')"
+                    class="py-2.5 px-3 rounded-xl border text-[12.5px] font-bold transition">
+              Kurir Instant
+            </button>
+          </div>
+        </div>
+
+        <div id="instantCourierBox" class="hidden rounded-2xl bg-white/75 border border-[#2E190B]/10 p-3 space-y-2">
+          <div>
+            <label class="block text-[11px] font-bold text-[#2E190B]/70 mb-1">Pilih Kurir Instant</label>
+            <select id="instantCourier" onchange="refreshWaPreview()"
+                    class="w-full px-3 py-2 rounded-xl bg-[#F3F5DC] border border-[#2E190B]/15 text-[12.5px] font-semibold text-[#2E190B] focus:outline-none">
+              <option value="Grab (GrabExpress)">Grab (GrabExpress)</option>
+              <option value="Gojek (GoSend)">Gojek (GoSend)</option>
+            </select>
+          </div>
+          <p class="text-[11px] text-[#864F2A] font-medium leading-relaxed">
+            • Ongkir menyesuaikan titik lokasi pengantaran dan akan didiskusikan langsung bersama admin di chat WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#2E190B]/70 mb-1">Alamat / Titik Pengantaran &amp; Catatan</label>
+          <input id="custNote" type="text" placeholder="Contoh: Area Kotagede / patokan lokasi" oninput="refreshWaPreview()"
+                 class="w-full px-3 py-2.5 rounded-xl bg-white/80 border border-[#2E190B]/12 text-[12.5px] font-medium focus:outline-none focus:border-[#2E190B]" />
+        </div>
+
+        <div class="rounded-2xl bg-[#2E190B]/[0.045] p-3.5 space-y-1.5">
+          <div class="flex justify-between text-[12px] text-[#2E190B]/70">
+            <span>Subtotal Produk</span>
+            <span id="sheetSubtotal" class="font-bold text-[#2E190B]">Rp0</span>
+          </div>
+          <div class="flex justify-between text-[12px] text-[#2E190B]/70">
+            <span>Ongkir</span>
+            <span class="font-semibold text-[#864F2A]">Didiskusikan dengan admin</span>
+          </div>
+          <div id="sheetStampRow" class="flex justify-between text-[12px] text-[#1B7F8E] pt-1 border-t border-[#2E190B]/[0.07]">
+            <span>Estimasi Stamp Loyalty</span>
+            <span id="sheetStampInfo" class="font-bold">+0 stamp</span>
+          </div>
+        </div>
+
+        <details class="rounded-xl bg-white/65 border border-[#2E190B]/[0.08] px-3 py-2">
+          <summary class="text-[11px] font-semibold text-[#2E190B]/65 cursor-pointer select-none">Lihat pratinjau format pesan WhatsApp</summary>
+          <pre id="waPreviewText" class="mt-2 text-[11px] text-[#2E190B]/80 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </details>
+
+        <button type="button" onclick="checkoutWhatsApp()"
+                class="w-full py-3.5 rounded-2xl bg-[#2E190B] hover:bg-[#3f2412] text-[#F3F5DC] text-[13.5px] font-extrabold shadow-lg shadow-[#2E190B]/15 flex items-center justify-center gap-2 active:scale-[0.99] transition">
+          <span>Kirim Pesanan ke WhatsApp</span>
+          <svg class="w-4 h-4 text-[#38BCD0]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || '')) {
-      document.getElementById('igTip').style.display = 'block';
+    var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyn1EuLmoDGI8ZYlQq0DW-_k5nG0sj1tJAWYuuTcHZz2SOtQtPXYJ15McWdp6F5AMwKdA/exec';
+    var CACHE_KEY = 'GLU_MENU_CATALOG_V2';
+    var isSyncing = false;
+
+    var DEFAULT_LAYANAN = [
+      {
+        id: 'L01',
+        title: 'Kartu Member',
+        subtitle: 'Cek stamp & tukar reward',
+        badge: 'Loyalty',
+        url: 'https://dessertbyglu.github.io/membercard/',
+        icon: 'card',
+        status: 'Aktif'
+      },
+      {
+        id: 'L02',
+        title: 'Hampers & Event',
+        subtitle: 'Paket spesial & custom box',
+        badge: 'Segera Hadir',
+        url: '',
+        icon: 'gift',
+        status: 'Segera Hadir'
+      }
+    ];
+
+    var STATE = {
+      config: {
+        WA_Admin_Glu: '6287722883478',
+        Banner_Aktif: 'YA',
+        Banner_Judul: 'Always Make You Sweet!',
+        Banner_Teks: '1 box = +1 stamp. Stamp ke-5 dapat Diskon Rp5.000, stamp ke-10 Gratis 1 Box Fudgy OG!'
+      },
+      menus: [],
+      layanan: null,
+      cart: {},
+      delivery: 'COD'
+    };
+
+    var MODAL_STATE = { idx: -1, qty: 1 };
+
+    function isLoyaltyActive() {
+      var items = Array.isArray(STATE.layanan) ? STATE.layanan : DEFAULT_LAYANAN;
+      for (var i = 0; i !== items.length; i++) {
+        var item = items[i];
+        var idStr = String(item.id || '').trim().toUpperCase();
+        var titleStr = String(item.title || '').trim().toLowerCase();
+        if (idStr === 'L01' || titleStr.indexOf('member') !== -1 || titleStr.indexOf('loyalty') !== -1) {
+          var st = String(item.status || '').trim().toLowerCase();
+          return st === 'aktif' || st === 'true';
+        }
+      }
+      return false;
     }
+
+    function rupiah(n) {
+      return 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function escHtml(s) {
+      var reLt = new RegExp('\\x3c', 'g');
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(reLt, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeImgUrl(url) {
+      var u = String(url || '').trim();
+      if (!u) return '';
+      var m1 = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return 'https://lh3.googleusercontent.com/d/' + m1[1];
+      var m2 = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) {
+        if (u.indexOf('drive.google.com') !== -1) {
+          return 'https://lh3.googleusercontent.com/d/' + m2[1];
+        }
+      }
+      return u;
+    }
+
+    function handleImgError(imgEl) {
+      var box = imgEl.closest('.photo-box');
+      if (box) box.remove();
+    }
+
+    function getEcosystemIconSvg(type) {
+      var t = String(type || 'card').trim().toLowerCase();
+      if (t === 'gift') {
+        return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>';
+      }
+      if (t === 'bag') {
+        return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+      }
+      if (t === 'star') {
+        return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      }
+      if (t === 'wa') {
+        return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+      }
+      return '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>';
+    }
+
+    function renderEcosystemSection() {
+      var section = document.getElementById('ecosystemSection');
+      var grid = document.getElementById('ecosystemGrid');
+      if (!section || !grid) return;
+
+      var items = Array.isArray(STATE.layanan) ? STATE.layanan : DEFAULT_LAYANAN;
+      var html = '';
+
+      for (var i = 0; i !== items.length; i++) {
+        var item = items[i];
+        var st = String(item.status || 'Aktif').trim().toLowerCase();
+        if (st === 'nonaktif' || st === 'tidak aktif' || st === 'false') continue;
+
+        var urlStr = String(item.url || '').trim();
+        var isActive = (st === 'aktif' || st === 'true') && Boolean(urlStr);
+        var iconSvg = getEcosystemIconSvg(item.icon);
+        var badgeStr = String(item.badge || (isActive ? 'Info' : 'Segera Hadir')).trim();
+
+        if (isActive) {
+          html +=
+            '<a href="' + escHtml(urlStr) + '" target="_blank" rel="noopener noreferrer" ' +
+               'class="group rounded-2xl bg-white/80 hover:bg-white border border-[#2E190B]/[0.09] p-3 flex flex-col justify-between transition shadow-[0_4px_14px_rgba(46,25,11,0.03)]">' +
+              '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                '<span class="w-8 h-8 rounded-xl bg-[#2E190B] text-[#38BCD0] flex items-center justify-center shrink-0">' + iconSvg + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full bg-[#38BCD0]/20 text-[#166977] text-[9.5px] font-bold">' + escHtml(badgeStr) + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-1">' +
+                  '<h3 class="text-[13px] font-extrabold text-[#2E190B] leading-snug">' + escHtml(item.title) + '</h3>' +
+                  '<svg class="w-3.5 h-3.5 text-[#864F2A] group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>' +
+                '</div>' +
+                '<p class="text-[11px] text-[#2E190B]/60 leading-snug mt-1">' + escHtml(item.subtitle) + '</p>' +
+              '</div>' +
+            '</a>';
+        } else {
+          html +=
+            '<div class="rounded-2xl bg-white/40 border border-dashed border-[#2E190B]/15 p-3 flex flex-col justify-between opacity-75">' +
+              '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                '<span class="w-8 h-8 rounded-xl bg-[#2E190B]/[0.07] text-[#2E190B]/55 flex items-center justify-center shrink-0">' + iconSvg + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full bg-[#2E190B]/[0.07] text-[#2E190B]/55 text-[9.5px] font-bold">' + escHtml(badgeStr) + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<h3 class="text-[13px] font-extrabold text-[#2E190B]/70 leading-snug">' + escHtml(item.title) + '</h3>' +
+                '<p class="text-[11px] text-[#2E190B]/50 leading-snug mt-1">' + escHtml(item.subtitle) + '</p>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      if (!html) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      grid.innerHTML = html;
+    }
+
+    function renderBanner() {
+      var wrap = document.getElementById('bannerWrap');
+      var cfg = STATE.config || {};
+      var aktif = String(cfg.Banner_Aktif || 'YA').toUpperCase() !== 'TIDAK';
+      var judul = String(cfg.Banner_Judul || '').trim();
+      var teks = String(cfg.Banner_Teks || '').trim();
+
+      if (!aktif) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      if (!judul) {
+        if (!teks) {
+          wrap.classList.add('hidden');
+          return;
+        }
+      }
+      document.getElementById('bannerTitle').textContent = judul || 'Info Glu Dessert';
+      document.getElementById('bannerText').textContent = teks;
+      document.getElementById('bannerMoreTag').classList.toggle('hidden', !(teks.length > 74));
+      wrap.classList.remove('hidden');
+    }
+
+    function openBannerModal() {
+      var cfg = STATE.config || {};
+      document.getElementById('bannerModalTitle').textContent = cfg.Banner_Judul || 'Info Glu Dessert';
+      document.getElementById('bannerModalBody').textContent = cfg.Banner_Teks || '';
+      document.getElementById('bannerModal').classList.remove('hidden');
+    }
+
+    function closeBannerModal() {
+      document.getElementById('bannerModal').classList.add('hidden');
+    }
+
+    function getStatusInfo(raw) {
+      var s = String(raw || 'Aktif').trim().toLowerCase();
+      if (s.indexOf('coming') !== -1 || s.indexOf('segera') !== -1) return { type: 'soon', label: 'Coming Soon' };
+      if (s === 'habis' || s === 'false' || s === 'sold out') return { type: 'sold', label: 'Habis' };
+      return { type: 'active', label: 'Aktif' };
+    }
+
+    function renderMenuGrid() {
+      var grid = document.getElementById('menuGrid');
+      var skel = document.getElementById('skeletonGrid');
+      skel.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      if (!STATE.menus.length) {
+        grid.innerHTML = '<div class="col-span-2 text-center py-10 text-[12.5px] text-[#2E190B]/55">Belum ada menu tersedia saat ini.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var idx = 0; idx !== STATE.menus.length; idx++) {
+        var m = STATE.menus[idx];
+        var st = getStatusInfo(m.status);
+        var qty = STATE.cart[m.nama] || 0;
+        var imgUrl = normalizeImgUrl(m.foto);
+        var isDisabled = st.type !== 'active';
+
+        var photoHtml = '';
+        if (imgUrl) {
+          photoHtml =
+            '<div class="photo-box relative aspect-square rounded-xl overflow-hidden bg-white mb-2.5 border border-[#2E190B]/[0.06]">' +
+              '<img src="' + escHtml(imgUrl) + '" alt="' + escHtml(m.nama) + '" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover ' + (isDisabled ? 'opacity-65 grayscale-[25%]' : '') + '" />' +
+              (st.type === 'soon' ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#2E190B]/85 text-[#F3F5DC] text-[10px] font-bold">Coming Soon</span>' : '') +
+              (st.type === 'sold' ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#2E190B]/75 text-[#F3F5DC] text-[10px] font-bold">Habis</span>' : '') +
+            '</div>';
+        } else if (isDisabled) {
+          var badgeCls = st.type === 'soon' ? 'bg-[#38BCD0]/20 text-[#166977]' : 'bg-[#2E190B]/10 text-[#2E190B]/70';
+          photoHtml = '<div class="mb-1.5"><span class="inline-block px-2 py-0.5 rounded-full ' + badgeCls + ' text-[10px] font-bold">' + st.label + '</span></div>';
+        }
+
+        var priceLabel = (st.type === 'soon' && !(Number(m.harga) > 0)) ? 'Segera Hadir' : rupiah(m.harga);
+        var qtyBadgeHtml = qty > 0
+          ? '<span class="px-2 py-0.5 rounded-full bg-[#2E190B] text-[#38BCD0] text-[10.5px] font-extrabold shrink-0">' + qty + 'x</span>'
+          : '';
+
+        html +=
+          '<article onclick="openDetailModal(' + idx + ')" class="rounded-2xl bg-white/75 hover:bg-white active:scale-[0.99] border ' + (qty > 0 ? 'border-[#2E190B]/30' : 'border-[#2E190B]/[0.08]') + ' p-2.5 flex flex-col justify-between cursor-pointer transition shadow-[0_4px_16px_rgba(46,25,11,0.03)]">' +
+            '<div>' +
+              photoHtml +
+              '<h3 class="text-[13.5px] font-extrabold text-[#2E190B] leading-snug">' + escHtml(m.nama) + '</h3>' +
+              (m.desk ? '<p class="text-[11px] text-[#2E190B]/60 leading-relaxed line-clamp-2 mt-1">' + escHtml(m.desk) + '</p>' : '') +
+            '</div>' +
+            '<div class="mt-2.5 pt-2 border-t border-[#2E190B]/[0.05] flex items-center justify-between gap-1.5">' +
+              '<p class="text-[13px] font-extrabold text-[#864F2A]">' + priceLabel + '</p>' +
+              qtyBadgeHtml +
+            '</div>' +
+          '</article>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateQty(idx, delta) {
+      var m = STATE.menus[idx];
+      if (!m) return;
+      var next = Math.max(0, (STATE.cart[m.nama] || 0) + delta);
+      if (next === 0) delete STATE.cart[m.nama];
+      else STATE.cart[m.nama] = next;
+      renderMenuGrid();
+      updateCartUI();
+    }
+
+    function getCartSummary() {
+      var totalBox = 0;
+      var subtotal = 0;
+      var items = [];
+      for (var i = 0; i !== STATE.menus.length; i++) {
+        var m = STATE.menus[i];
+        var q = STATE.cart[m.nama] || 0;
+        if (q > 0) {
+          totalBox += q;
+          subtotal += q * Number(m.harga || 0);
+          items.push({ nama: m.nama, harga: Number(m.harga || 0), qty: q, total: q * Number(m.harga || 0) });
+        }
+      }
+      return { totalBox: totalBox, subtotal: subtotal, items: items };
+    }
+
+    function updateCartUI() {
+      var summary = getCartSummary();
+      var bar = document.getElementById('cartBar');
+      if (!(summary.totalBox > 0)) {
+        bar.classList.add('hidden');
+        if (!document.getElementById('cartSheet').classList.contains('hidden')) closeCartSheet();
+        return;
+      }
+
+      var loyaltyOn = isLoyaltyActive();
+
+      bar.classList.remove('hidden');
+      document.getElementById('cartCountBadge').textContent = summary.totalBox + ' box';
+
+      var cartStampNote = document.getElementById('cartStampNote');
+      if (loyaltyOn) {
+        cartStampNote.textContent = '+' + summary.totalBox + ' stamp loyalty';
+        cartStampNote.classList.remove('hidden');
+      } else {
+        cartStampNote.classList.add('hidden');
+      }
+
+      document.getElementById('cartTotalText').textContent = rupiah(summary.subtotal);
+      document.getElementById('sheetSubtotal').textContent = rupiah(summary.subtotal);
+
+      var sheetStampRow = document.getElementById('sheetStampRow');
+      var custWaLabel = document.getElementById('custWaLabel');
+      if (loyaltyOn) {
+        sheetStampRow.classList.remove('hidden');
+        document.getElementById('sheetStampInfo').textContent = '+' + summary.totalBox + ' stamp';
+        custWaLabel.textContent = 'No. WhatsApp (Member)';
+      } else {
+        sheetStampRow.classList.add('hidden');
+        custWaLabel.textContent = 'No. WhatsApp';
+      }
+
+      var listHtml = '';
+      for (var i = 0; i !== summary.items.length; i++) {
+        var it = summary.items[i];
+        var mIdx = -1;
+        for (var k = 0; k !== STATE.menus.length; k++) {
+          if (STATE.menus[k].nama === it.nama) { mIdx = k; break; }
+        }
+        listHtml +=
+          '<div class="py-2.5 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0">' +
+              '<p class="text-[13px] font-bold text-[#2E190B] truncate">' + escHtml(it.nama) + '</p>' +
+              '<p class="text-[11.5px] text-[#864F2A] font-semibold">' + rupiah(it.harga) + ' &times; ' + it.qty + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<button type="button" onclick="updateQty(' + mIdx + ', -1)" class="w-7 h-7 rounded-lg bg-[#2E190B]/[0.08] font-bold text-[14px]">&minus;</button>' +
+              '<span class="w-5 text-center text-[12.5px] font-extrabold">' + it.qty + '</span>' +
+              '<button type="button" onclick="updateQty(' + mIdx + ', 1)" class="w-7 h-7 rounded-lg bg-[#2E190B] text-[#F3F5DC] font-bold text-[14px]">+</button>' +
+            '</div>' +
+          '</div>';
+      }
+      document.getElementById('cartItemsList').innerHTML = listHtml;
+      refreshWaPreview();
+    }
+
+    function changeModalQty(delta) {
+      var m = STATE.menus[MODAL_STATE.idx];
+      if (!m) return;
+      var inCart = STATE.cart[m.nama] || 0;
+      var minQty = inCart > 0 ? 0 : 1;
+      MODAL_STATE.qty = Math.max(minQty, MODAL_STATE.qty + delta);
+      renderDetailActionArea();
+    }
+
+    function commitModalOrder() {
+      var m = STATE.menus[MODAL_STATE.idx];
+      if (!m) return;
+      if (MODAL_STATE.qty === 0) {
+        delete STATE.cart[m.nama];
+      } else {
+        STATE.cart[m.nama] = MODAL_STATE.qty;
+      }
+      renderMenuGrid();
+      updateCartUI();
+      closeDetailModal();
+    }
+
+    function renderDetailActionArea() {
+      var m = STATE.menus[MODAL_STATE.idx];
+      if (!m) return;
+      var st = getStatusInfo(m.status);
+      var act = document.getElementById('detailActionArea');
+
+      if (st.type !== 'active') {
+        act.innerHTML =
+          '<div class="w-full py-3 rounded-2xl bg-[#2E190B]/[0.06] text-[#2E190B]/55 text-[12.5px] font-bold text-center">' +
+            (st.type === 'soon' ? 'Varian Segera Hadir' : 'Stok Sedang Habis') +
+          '</div>';
+        return;
+      }
+
+      var loyaltyOn = isLoyaltyActive();
+      var inCart = STATE.cart[m.nama] || 0;
+      var q = MODAL_STATE.qty;
+      var totalItemPrice = rupiah(q * Number(m.harga || 0));
+      var ctaLabel = q === 0
+        ? 'Hapus dari Keranjang'
+        : (inCart > 0 ? 'Simpan Keranjang • ' + totalItemPrice : '+ Tambah ke Keranjang • ' + totalItemPrice);
+      var ctaCls = q === 0
+        ? 'w-full py-3.5 rounded-2xl bg-red-600 text-white text-[13px] font-extrabold active:scale-[0.99] transition'
+        : 'w-full py-3.5 rounded-2xl bg-[#2E190B] hover:bg-[#3f2412] text-[#F3F5DC] text-[13px] font-extrabold shadow-lg shadow-[#2E190B]/15 active:scale-[0.99] transition';
+
+      var stampSubHtml = loyaltyOn
+        ? '<p class="text-[11px] text-[#1B7F8E] font-semibold">+' + q + ' stamp loyalty</p>'
+        : '<p class="text-[11px] text-[#2E190B]/55 font-medium">Pilih jumlah box</p>';
+
+      act.innerHTML =
+        '<div class="flex items-center justify-between mb-3.5">' +
+          '<div>' +
+            '<p class="text-[12px] font-bold text-[#2E190B]">Jumlah Pesanan</p>' +
+            stampSubHtml +
+          '</div>' +
+          '<div class="flex items-center gap-3 rounded-2xl bg-white/85 border border-[#2E190B]/10 px-2.5 py-1.5">' +
+            '<button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-xl bg-[#2E190B]/[0.08] hover:bg-[#2E190B]/[0.14] text-[#2E190B] font-extrabold text-[15px] flex items-center justify-center">&minus;</button>' +
+            '<span class="w-6 text-center text-[14px] font-extrabold text-[#2E190B]">' + q + '</span>' +
+            '<button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-xl bg-[#2E190B] text-[#F3F5DC] font-extrabold text-[15px] flex items-center justify-center">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" onclick="commitModalOrder()" class="' + ctaCls + '">' + ctaLabel + '</button>';
+    }
+
+    function openDetailModal(idx) {
+      var m = STATE.menus[idx];
+      if (!m) return;
+      var inCart = STATE.cart[m.nama] || 0;
+      MODAL_STATE = { idx: idx, qty: inCart > 0 ? inCart : 1 };
+
+      var st = getStatusInfo(m.status);
+      var imgUrl = normalizeImgUrl(m.foto);
+      var photoBox = document.getElementById('detailPhotoBox');
+      var photoImg = document.getElementById('detailPhoto');
+
+      if (imgUrl) {
+        photoImg.src = imgUrl;
+        photoImg.onerror = function () { photoBox.classList.add('hidden'); };
+        photoBox.classList.remove('hidden');
+      } else {
+        photoBox.classList.add('hidden');
+      }
+
+      var badge = document.getElementById('detailStatusBadge');
+      if (st.type !== 'active') {
+        badge.textContent = st.label;
+        badge.className = 'inline-block text-[10.5px] font-bold px-2.5 py-0.5 rounded-full mb-1.5 ' +
+          (st.type === 'soon' ? 'bg-[#38BCD0]/20 text-[#166977]' : 'bg-[#2E190B]/10 text-[#2E190B]/70');
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.getElementById('detailName').textContent = m.nama;
+      document.getElementById('detailPrice').textContent = (st.type === 'soon' && !(Number(m.harga) > 0)) ? 'Segera Hadir' : rupiah(m.harga);
+      document.getElementById('detailDesc').textContent = m.desk || 'Fudgy brownies premium buatan rumah dari dessert by glu.';
+
+      renderDetailActionArea();
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function setDelivery(mode) {
+      STATE.delivery = mode;
+      var btnCod = document.getElementById('btnDelivCod');
+      var btnIns = document.getElementById('btnDelivInstant');
+      var box = document.getElementById('instantCourierBox');
+
+      if (mode === 'COD') {
+        btnCod.className = 'py-2.5 px-3 rounded-xl border border-[#2E190B] bg-[#2E190B] text-[#F3F5DC] text-[12.5px] font-bold transition';
+        btnIns.className = 'py-2.5 px-3 rounded-xl border border-[#2E190B]/15 bg-white/75 text-[#2E190B]/75 text-[12.5px] font-bold transition';
+        box.classList.add('hidden');
+      } else {
+        btnIns.className = 'py-2.5 px-3 rounded-xl border border-[#2E190B] bg-[#2E190B] text-[#F3F5DC] text-[12.5px] font-bold transition';
+        btnCod.className = 'py-2.5 px-3 rounded-xl border border-[#2E190B]/15 bg-white/75 text-[#2E190B]/75 text-[12.5px] font-bold transition';
+        box.classList.remove('hidden');
+      }
+      refreshWaPreview();
+    }
+
+    function buildWaMessage() {
+      var summary = getCartSummary();
+      var loyaltyOn = isLoyaltyActive();
+      var nama = document.getElementById('custName').value.trim() || '-';
+      var wa = document.getElementById('custWa').value.trim() || '-';
+      var note = document.getElementById('custNote').value.trim() || '-';
+      var kurir = STATE.delivery === 'Kurir Instant'
+        ? 'Kurir Instant — ' + document.getElementById('instantCourier').value
+        : 'COD';
+
+      var lines = ['Halo Admin *dessert by glu*, saya mau pesan:', ''];
+      for (var i = 0; i !== summary.items.length; i++) {
+        var it = summary.items[i];
+        lines.push('• ' + it.nama + ' (' + it.qty + 'x) — ' + rupiah(it.total));
+      }
+      lines.push('');
+      if (loyaltyOn) {
+        lines.push('*Total Produk:* ' + rupiah(summary.subtotal) + ' (' + summary.totalBox + ' box / +' + summary.totalBox + ' stamp)');
+      } else {
+        lines.push('*Total Produk:* ' + rupiah(summary.subtotal) + ' (' + summary.totalBox + ' box)');
+      }
+      lines.push('*Pengiriman:* ' + kurir);
+      lines.push('*Ongkir:* Didiskusikan dengan admin');
+      lines.push('*Nama:* ' + nama);
+      lines.push((loyaltyOn ? '*No. WA Member:* ' : '*No. WA:* ') + wa);
+      lines.push('*Lokasi / Catatan:* ' + note);
+      return lines.join('\n');
+    }
+
+    function refreshWaPreview() {
+      document.getElementById('waPreviewText').textContent = buildWaMessage();
+    }
+
+    function openCartSheet() {
+      setDelivery(STATE.delivery);
+      document.getElementById('cartSheet').classList.remove('hidden');
+    }
+
+    function closeCartSheet() {
+      document.getElementById('cartSheet').classList.add('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      var adminWa = String((STATE.config && STATE.config.WA_Admin_Glu) || '6287722883478').replace(/[^0-9]/g, '');
+      var waUrl = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(buildWaMessage());
+      if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || '')) {
+        window.top.location.href = waUrl;
+      } else {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function applyPortalPayload(res) {
+      if (!res || !res.ok) return;
+      if (res.config) {
+        var keys = Object.keys(res.config);
+        for (var i = 0; i !== keys.length; i++) {
+          STATE.config[keys[i]] = res.config[keys[i]];
+        }
+      }
+      if (Array.isArray(res.menus)) STATE.menus = res.menus;
+      if (Array.isArray(res.layanan)) STATE.layanan = res.layanan;
+      renderBanner();
+      renderMenuGrid();
+      renderEcosystemSection();
+      updateCartUI();
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: res }));
+      } catch (e) {}
+    }
+
+    function fetchJsonpFallback(url, onSuccess, onError) {
+      var cbName = 'gluCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      var script = document.createElement('script');
+      var timer = setTimeout(function () {
+        cleanup();
+        if (onError) onError();
+      }, 10000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function (data) {
+        cleanup();
+        if (onSuccess) onSuccess(data);
+      };
+
+      script.onerror = function () {
+        cleanup();
+        if (onError) onError();
+      };
+
+      script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'callback=' + cbName;
+      document.body.appendChild(script);
+    }
+
+    function syncCatalogFromServer(showIndicator) {
+      if (isSyncing) return;
+      var ind = document.getElementById('syncIndicator');
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        isSyncing = true;
+        if (showIndicator && ind) ind.textContent = 'Menyinkronkan...';
+        google.script.run
+          .withSuccessHandler(function (res) {
+            isSyncing = false;
+            applyPortalPayload(res);
+            if (ind) ind.textContent = '';
+          })
+          .withFailureHandler(function () {
+            isSyncing = false;
+            if (ind) ind.textContent = '';
+            if (!STATE.menus.length) renderMenuGrid();
+          })
+          .getFastPortalData();
+        return;
+      }
+
+      if (WEB_APP_URL) {
+        isSyncing = true;
+        if (showIndicator && ind) ind.textContent = 'Menyinkronkan...';
+        var apiUrl = WEB_APP_URL + '?action=menu_json&t=' + Date.now();
+        fetch(apiUrl)
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (res) {
+            isSyncing = false;
+            applyPortalPayload(res);
+            if (ind) ind.textContent = '';
+          })
+          .catch(function () {
+            fetchJsonpFallback(
+              apiUrl,
+              function (res) {
+                isSyncing = false;
+                applyPortalPayload(res);
+                if (ind) ind.textContent = '';
+              },
+              function () {
+                isSyncing = false;
+                if (ind) ind.textContent = '';
+                if (!STATE.menus.length) renderMenuGrid();
+              }
+            );
+          });
+      }
+    }
+
+    function initMenuCatalog() {
+      renderEcosystemSection();
+
+      var hasCache = false;
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.data) {
+            applyPortalPayload(parsed.data);
+            hasCache = true;
+          }
+        }
+      } catch (e) {}
+
+      if (window.__INITIAL_PORTAL_DATA__) {
+        applyPortalPayload(window.__INITIAL_PORTAL_DATA__);
+        hasCache = true;
+      } else {
+        syncCatalogFromServer(hasCache);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          syncCatalogFromServer(false);
+        }
+      });
+
+      setInterval(function () {
+        if (document.visibilityState === 'visible') {
+          syncCatalogFromServer(false);
+        }
+      }, 10000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initMenuCatalog);
   </script>
 </body>
 </html>
